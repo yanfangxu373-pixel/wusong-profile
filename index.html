@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>伍松 · AI Agent 应用开发工程师</title>
+  <meta name="description" content="伍松的个人主页：AI Agent 应用开发工程师，6 年 Java 后端研发经验。主导 ChatBI 智能问数与 AI 数据治理工作台两个 AI Agent 产品，覆盖需求分析、架构、编码与评测。">
+  <meta property="og:title" content="伍松 · AI Agent 应用开发工程师">
+  <meta property="og:description" content="主导 ChatBI 智能问数与 AI 数据治理工作台两个 AI Agent 产品，把模型能力放进可控、可审计的工程边界。">
+  <meta property="og:type" content="profile">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview" aria-label="回到顶部">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><rect x="1" y="2" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 6.5 7 8.5l-2.5 2M8.5 10.5h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>伍松</span>
+      </a>
+      <nav class="topnav" aria-label="页面导航">
+        <a href="#overview">概览</a>
+        <a href="#stack">技术栈</a>
+        <a href="#projects">置顶项目</a>
+        <a href="#experience">经历</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="切换深浅色主题" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="profile" aria-label="个人资料">
+      <img class="avatar" src="assets/avatar.png" alt="伍松的卡通头像" width="260" height="260">
+      <div class="identity">
+        <h1>伍松</h1>
+        <p class="handle">wusong</p>
+      </div>
+      <p class="bio">AI Agent 应用开发工程师 · Java 后端 6 年。把模型能力放进可控、可审计的工程边界。</p>
+      <a class="btn-contact" href="mailto:ws1137610446@163.com">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        发邮件联系
+      </a>
+      <p class="stats"><strong>6</strong> 年研发经验 · <strong>2</strong> 个 AI Agent 产品 · <strong>5</strong> 个代表项目</p>
+      <ul class="details">
+        <li>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14.5s5-4.6 5-8A5 5 0 0 0 3 6.5c0 3.4 5 8 5 8Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          福州
+        </li>
+        <li>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a href="mailto:ws1137610446@163.com">ws1137610446@163.com</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-1 1M9.5 6.5a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l1-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <a href="https://ws.ufood.cn/admin/" target="_blank" rel="noopener">ws.ufood.cn · 问数</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-1 1M9.5 6.5a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l1-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <a href="https://shop.ufood.cn/" target="_blank" rel="noopener">shop.ufood.cn · 治理工作台</a>
+        </li>
+      </ul>
+      <div class="badges-achievements">
+        <h2>能力徽章</h2>
+        <ul>
+          <li title="AI Agent 应用研发">
+            <span class="ach ach-agent">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8V4.5M9 4.5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.5" cy="12.5" r="1.1" fill="currentColor"/><circle cx="14.5" cy="12.5" r="1.1" fill="currentColor"/><path d="M9.5 15.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            AI Agent
+          </li>
+          <li title="前后端全栈交付">
+            <span class="ach ach-full">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 13 9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </span>
+            全栈交付
+          </li>
+          <li title="国密信创与安全">
+            <span class="ach ach-sec">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            信创安全
+          </li>
+          <li title="支付与资金安全">
+            <span class="ach ach-pay">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 8.5 12 12l3.5-3.5M12 12v5M9 13.5h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            资金安全
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <main>
+      <section class="card readme" id="overview" aria-label="个人介绍">
+        <div class="card-head">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-11Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 4.5h6M5 7.5h6M5 10.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span class="mono">wusong / README.md</span>
+        </div>
+        <div class="card-body">
+          <h2 class="readme-title">我是伍松</h2>
+          <ul class="intro">
+            <li>
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="4.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 4.5v-2h5v2M1.5 8.5h13" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+              <span>AI Agent 应用开发工程师，6 年 Java 后端研发经验，现居福州。</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.5c2.5 1.5 3.5 4.5 3 8l-3 3c-3.5.5-6.5-.5-8-3l3-3c1.5-3 3-4.5 5-5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" transform="translate(1.5 1.5) scale(.82)"/><path d="M3 13c.5-1.5 1.5-2.5 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>正在全力投入 <strong>ChatBI 智能问数</strong>（2026.06 起）与 <strong>AI 数据治理工作台</strong>（2026.10 起）两个 AI Agent 产品，覆盖需求分析、架构、编码与评测。</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.5 2.5 4v4c0 3.5 2.3 6.2 5.5 7.5 3.2-1.3 5.5-4 5.5-7.5V4L8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m5.5 8 1.8 1.8 3.2-3.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>习惯把模型能力放进可控、可审计的工程边界：权限、校验、评测与可观测。</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m5.5 4.5-3 3.5 3 3.5M10.5 4.5l3 3.5-3 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>做过金融支付、农业政务与审核认证系统，主导两条产品线的国密改造落地。</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>联系邮箱：<a href="mailto:ws1137610446@163.com">ws1137610446@163.com</a></span>
+            </li>
+          </ul>
+
+          <h3 class="section-title" id="stack">技术栈</h3>
+          <div class="stack-groups">
+            <div class="stack-group">
+              <h4>AI Agent</h4>
+              <p class="badges">
+                <span class="badge" style="--c:#6db33f"><span class="k">Spring AI</span><span class="v">Alibaba</span></span>
+                <span class="badge solo" style="--c:#1f6feb">MCP</span>
+                <span class="badge solo" style="--c:#8250df">RAG 混合检索</span>
+                <span class="badge" style="--c:#00a1ea"><span class="k">Milvus</span><span class="v">向量检索</span></span>
+                <span class="badge solo" style="--c:#bf4b8a">SSE 流式</span>
+                <span class="badge solo" style="--c:#9a6700">Prompt 工程</span>
+                <span class="badge solo" style="--c:#cf222e">问数评测</span>
+              </p>
+            </div>
+            <div class="stack-group">
+              <h4>后端与数据</h4>
+              <p class="badges">
+                <span class="badge" style="--c:#e76f00"><span class="k">Java</span><span class="v">17</span></span>
+                <span class="badge" style="--c:#6db33f"><span class="k">Spring Boot</span><span class="v">3.5</span></span>
+                <span class="badge solo" style="--c:#6db33f">Spring Cloud</span>
+                <span class="badge solo" style="--c:#c7254e">MyBatis-Plus</span>
+                <span class="badge" style="--c:#4479a1"><span class="k">MySQL</span><span class="v">8</span></span>
+                <span class="badge solo" style="--c:#c74634">达梦 DM8</span>
+                <span class="badge" style="--c:#dc382d"><span class="k">Redis</span><span class="v">7</span></span>
+                <span class="badge solo" style="--c:#2f74c0">Nacos</span>
+              </p>
+            </div>
+            <div class="stack-group">
+              <h4>前端与全栈</h4>
+              <p class="badges">
+                <span class="badge" style="--c:#42b883"><span class="k">Vue</span><span class="v">3</span></span>
+                <span class="badge" style="--c:#61dafb;--on:#1f2328"><span class="k">React</span><span class="v">18</span></span>
+                <span class="badge" style="--c:#3178c6"><span class="k">TypeScript</span><span class="v">5</span></span>
+                <span class="badge" style="--c:#5fa04e"><span class="k">Node.js</span><span class="v">20</span></span>
+                <span class="badge solo" style="--c:#404040">Fastify</span>
+              </p>
+            </div>
+            <div class="stack-group">
+              <h4>工程与交付</h4>
+              <p class="badges">
+                <span class="badge solo" style="--c:#2496ed">Docker</span>
+                <span class="badge solo" style="--c:#d24939">Jenkins</span>
+                <span class="badge solo" style="--c:#333333">Linux</span>
+                <span class="badge solo" style="--c:#f05033">Git</span>
+                <span class="badge solo" style="--c:#1f6feb">Qoder Agent SDK</span>
+              </p>
+            </div>
+            <div class="stack-group">
+              <h4>信创与安全</h4>
+              <p class="badges">
+                <span class="badge solo" style="--c:#0e7a5f">国密 SM2/SM3/SM4</span>
+                <span class="badge solo" style="--c:#7a5c00">UKEY 证书登录</span>
+                <span class="badge solo" style="--c:#57606a">字段级加密</span>
+                <span class="badge solo" style="--c:#8250df">数据签名</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pins-section" id="projects" aria-label="置顶项目">
+        <div class="section-head">
+          <h3 class="section-title">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M9.5 1.5 14.5 6.5l-2.5.5-2 4.5-2-2-4 4-.5-.5 4-4-2-2 4.5-2 .5-2.5Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            置顶项目
+          </h3>
+          <span class="section-note">均为工作项目 · 线上站点需相应账号访问</span>
+        </div>
+        <div class="pins">
+          <article class="repo flagship">
+            <div class="repo-top">
+              <h4><a href="https://ws.ufood.cn/admin/" target="_blank" rel="noopener">业务数据智能分析平台（ChatBI · 问数）</a></h4>
+              <span class="pill">AI Agent</span>
+            </div>
+            <p class="repo-desc">面向企业政务场景的自然语言查数平台。指标契约与方言编译、混合检索与降级、SQL 安全与结果可信、SSE 流式交互、评测与可观测，问数能力已投入实际业务试用。</p>
+            <div class="repo-meta">
+              <span class="lang"><span class="dot" style="--c:#b07219"></span>Java 17 · Spring AI Alibaba · Vue 3</span>
+              <span class="repo-time">2026.06 – 至今</span>
+              <a class="visit" href="https://ws.ufood.cn/admin/" target="_blank" rel="noopener">访问站点
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M6 4H3.5A1.5 1.5 0 0 0 2 5.5v7A1.5 1.5 0 0 0 3.5 14h7a1.5 1.5 0 0 0 1.5-1.5V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+          <article class="repo flagship">
+            <div class="repo-top">
+              <h4><a href="https://shop.ufood.cn/" target="_blank" rel="noopener">AI 数据治理工作台</a></h4>
+              <span class="pill">AI Agent</span>
+            </div>
+            <p class="repo-desc">用 AI 智能体分析业务系统源码、库表结构与业务文档，把分散资料里的业务规则与统计口径整理成可审核、可追溯的数据资产，按版本交付给问数平台复用。</p>
+            <div class="repo-meta">
+              <span class="lang"><span class="dot" style="--c:#3178c6"></span>TypeScript · React · Fastify · Qoder Agent SDK</span>
+              <span class="repo-time">2026.10 – 至今</span>
+              <a class="visit" href="https://shop.ufood.cn/" target="_blank" rel="noopener">访问站点
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M6 4H3.5A1.5 1.5 0 0 0 2 5.5v7A1.5 1.5 0 0 0 3.5 14h7a1.5 1.5 0 0 0 1.5-1.5V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+          <article class="repo">
+            <div class="repo-top">
+              <h4>福建“农业云131”信息工程（二期）</h4>
+              <span class="pill">政务</span>
+            </div>
+            <p class="repo-desc">省级农业农村厅政务系统群，参与 6 个子系统后端开发与公司基础框架共建：国密信创底座、政务服务总线与电子证照、申报材料生成引擎。</p>
+            <div class="repo-meta">
+              <span class="lang"><span class="dot" style="--c:#b07219"></span>Java 8 · Spring Cloud Alibaba · 达梦 DM8</span>
+              <span class="repo-time">2024.12 – 至今</span>
+            </div>
+          </article>
+          <article class="repo">
+            <div class="repo-top">
+              <h4>中国绿色食品发展中心审核认证系统</h4>
+              <span class="pill">审核认证</span>
+            </div>
+            <p class="repo-desc">农业农村部绿色食品认证全国业务系统，主导证书台账全生命周期、检查整改与监管年检三条核心业务线，支撑部级认证业务的数据准确性。</p>
+            <div class="repo-meta">
+              <span class="lang"><span class="dot" style="--c:#b07219"></span>Java 8 · Spring Cloud · MyBatis-Plus</span>
+              <span class="repo-time">2023.02 – 2026.09</span>
+            </div>
+          </article>
+          <article class="repo wide">
+            <div class="repo-top">
+              <h4>农产品专家支持系统（支付与钱包）</h4>
+              <span class="pill">支付</span>
+            </div>
+            <p class="repo-desc">从零搭建统一支付网关（微信 5 端 + 支付宝 3 端）与钱包核心：资金变更乐观锁 + 数据签名防篡改，余额冻结/解冻三级流转，超时补偿、对账与异常回调修复。</p>
+            <div class="repo-meta">
+              <span class="lang"><span class="dot" style="--c:#b07219"></span>Java · Spring Boot · Redisson · 微信支付 · 支付宝</span>
+              <span class="repo-time">2025.09 – 2026.04</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" id="experience" aria-label="工作经历">
+        <div class="card-body">
+          <h3 class="section-title">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            工作经历
+          </h3>
+          <ol class="timeline">
+            <li>
+              <div class="tl-head">
+                <h4>福建优福农业科技有限公司</h4>
+                <span class="tl-time">2023.02 – 至今</span>
+              </div>
+              <p class="tl-role">Java 开发工程师</p>
+              <p class="tl-desc">负责智能问数与 AI 数据治理工作台研发并独立交付问数核心业务；参与省级农业政务与绿色食品审核认证系统建设，负责审批流转、证书管理与数据交换。</p>
+            </li>
+            <li>
+              <div class="tl-head">
+                <h4>福州鸿传信息技术有限公司</h4>
+                <span class="tl-time">2020.08 – 2023.01</span>
+              </div>
+              <p class="tl-role">Java 开发工程师</p>
+              <p class="tl-desc">负责金融、租赁及电商系统的数据库设计与 Java 后端开发，涉及订单、资金、用户与权限管理；用 Redis、JWT 和 Elasticsearch 实现缓存、认证与检索。</p>
+            </li>
+            <li>
+              <div class="tl-head">
+                <h4>江西应用科技学院</h4>
+                <span class="tl-time">2017 – 2021</span>
+              </div>
+              <p class="tl-role">软件工程 · 本科</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 伍松 · AI Agent 应用开发工程师 · 用 AI 编码与 Agent 工具跨技术栈交付</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
