@@ -171,7 +171,7 @@ a:focus-visible, button:focus-visible {
 }
 .details li { display: flex; align-items: center; gap: 8px; color: var(--site-muted); min-width: 0; }
 .details svg { flex: none; }
-.details a { color: var(--site-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.details a { color: var(--site-fg); }
 .details a:hover { color: var(--site-accent); }
 .badges-achievements {
   margin-top: calc(12px * var(--site-space, 1));
