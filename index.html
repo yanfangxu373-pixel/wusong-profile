@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>伍松 · AI Agent 应用开发工程师</title>
-  <meta name="description" content="伍松的个人主页：AI Agent 应用开发工程师，6 年 Java 后端研发经验。主导业务数据智能分析平台（ChatBI）与 AI 数据治理工作台两个 AI Agent 产品，覆盖需求分析、架构、编码与评测。">
+  <meta name="description" content="伍松的个人主页：AI Agent 应用开发工程师，6 年 Java 后端研发经验。主导业务数据智能分析平台（ChatBI）与 AI 数据治理工作台两个 AI Agent 产品，把模型能力放进可控、可审计的工程边界。">
   <meta property="og:title" content="伍松 · AI Agent 应用开发工程师">
-  <meta property="og:description" content="主导业务数据智能分析平台（ChatBI）与 AI 数据治理工作台两个 AI Agent 产品，把模型能力放进可控、可审计的工程边界。">
+  <meta property="og:description" content="主导业务数据智能分析平台（ChatBI）与 AI 数据治理工作台，含交互式双系统闭环架构、18 阶段问数 Trace 沙箱与证据追溯演练。">
   <meta property="og:type" content="profile">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -19,45 +19,78 @@
   </script>
 </head>
 <body>
-  <header class="topbar">
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#overview" aria-label="回到顶部">
-        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><rect x="1" y="2" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 6.5 7 8.5l-2.5 2M8.5 10.5h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>伍松</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="16" height="16"><rect x="1" y="2" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 6.5 7 8.5l-2.5 2M8.5 10.5h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name">伍松</span>
+        <span class="brand-sub">/ wusong</span>
       </a>
       <nav class="topnav" aria-label="页面导航">
-        <a href="#overview">概览</a>
-        <a href="#stack">技术栈</a>
-        <a href="#projects">置顶项目</a>
-        <a href="#principles">工程理念</a>
-        <a href="#experience">经历</a>
+        <a href="#overview" data-nav="overview">概览</a>
+        <a href="#stack" data-nav="stack">技术栈</a>
+        <a href="#architecture" data-nav="architecture">架构演练</a>
+        <a href="#projects" data-nav="projects">代表项目</a>
+        <a href="#principles" data-nav="principles">工程理念</a>
+        <a href="#experience" data-nav="experience">履历</a>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="切换深浅色主题" aria-pressed="false">
-        <svg class="icon-sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <svg class="icon-moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-      </button>
+      <div class="topbar-actions">
+        <button class="cmd-trigger" type="button" id="cmd-open-btn" aria-label="打开快速跳转面板" aria-haspopup="dialog" aria-controls="cmd-palette">
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span class="cmd-label">快速跳转</span>
+          <kbd class="cmd-kbd">⌘K</kbd>
+        </button>
+        <button class="theme-toggle" type="button" aria-label="切换深浅色主题" aria-pressed="false" title="切换深浅色主题">
+          <svg class="icon-sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <div class="container">
     <aside class="profile" aria-label="个人资料">
-      <div class="profile-cover" aria-hidden="true"></div>
-      <img class="avatar" src="assets/avatar.png" alt="伍松的卡通头像" width="260" height="260">
+      <div class="profile-cover" aria-hidden="true">
+        <span class="cover-badge">AI AGENT · JAVA 6Y</span>
+      </div>
+      <div class="avatar-wrap">
+        <img class="avatar" src="assets/avatar.jpg" alt="伍松的头像" width="260" height="260">
+      </div>
       <div class="identity">
         <h1>伍松</h1>
-        <p class="handle">wusong</p>
+        <p class="handle">@wusong · 福州</p>
       </div>
       <p class="bio">AI Agent 应用开发工程师 · Java 后端 6 年。把模型能力放进可控、可审计的工程边界。</p>
       <p class="status-pill"><span class="status-dot" aria-hidden="true"></span>开放机会 · AI Agent 应用开发</p>
-      <a class="btn-contact" href="mailto:ws1137610446@163.com">
-        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        发邮件联系
-      </a>
-      <p class="stats"><strong>6</strong> 年研发经验 · <strong>2</strong> 个 AI Agent 产品 · <strong>5</strong> 个代表项目</p>
+
+      <div class="profile-actions">
+        <button class="btn-primary-act" type="button" id="copy-email-btn" data-email="ws1137610446@163.com">
+          <svg class="icon-copy" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          <svg class="icon-check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="btn-label">复制邮箱</span>
+        </button>
+        <div class="btn-row">
+          <a class="btn-ghost-act" href="mailto:ws1137610446@163.com">
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            发邮件
+          </a>
+          <button class="btn-ghost-act" type="button" id="print-page-btn">
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 5.5V2h8v3.5M4 11.5H2.5A1.5 1.5 0 0 1 1 10V7a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 15 7v3a1.5 1.5 0 0 1-1.5 1.5H12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><rect x="4" y="9" width="8" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            打印视图
+          </button>
+        </div>
+      </div>
+
+      <p class="stats"><strong>6</strong> 年研发 · <strong>2</strong> 个 AI 产品 · <strong>5</strong> 个项目</p>
+
       <ul class="details">
         <li>
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14.5s5-4.6 5-8A5 5 0 0 0 3 6.5c0 3.4 5 8 5 8Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-          福州
+          <span>福州 · 优先 AI Agent 应用研发岗</span>
         </li>
         <li>
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -65,252 +98,672 @@
         </li>
         <li>
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-1 1M9.5 6.5a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l1-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          <a href="https://ws.ufood.cn/admin/" target="_blank" rel="noopener">ws.ufood.cn · 业务数据智能分析平台（ChatBI）</a>
+          <a href="https://ws.ufood.cn/admin/" target="_blank" rel="noopener">ws.ufood.cn · ChatBI 分析平台</a>
         </li>
         <li>
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-1 1M9.5 6.5a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l1-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           <a href="https://shop.ufood.cn/" target="_blank" rel="noopener">shop.ufood.cn · AI 数据治理工作台</a>
         </li>
       </ul>
+
       <div class="badges-achievements">
         <h2>能力徽章</h2>
         <ul>
-          <li title="AI Agent 应用研发">
+          <li title="主导两个 AI Agent 应用产品，覆盖编排、安全与评测">
             <span class="ach ach-agent">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8V4.5M9 4.5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.5" cy="12.5" r="1.1" fill="currentColor"/><circle cx="14.5" cy="12.5" r="1.1" fill="currentColor"/><path d="M9.5 15.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8V4.5M9 4.5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.5" cy="12.5" r="1.1" fill="currentColor"/><circle cx="14.5" cy="12.5" r="1.1" fill="currentColor"/><path d="M9.5 15.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             </span>
             AI Agent
           </li>
-          <li title="前后端全栈交付">
+          <li title="Java + TypeScript + Vue 3 / React 18 全栈端到端交付">
             <span class="ach ach-full">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 13 9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 13 9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
             </span>
             全栈交付
           </li>
-          <li title="国密信创与安全">
+          <li title="国密 SM2/SM3/SM4、UKEY 证书与达梦 DM8 适配">
             <span class="ach ach-sec">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
             信创安全
           </li>
-          <li title="支付与资金安全">
+          <li title="统一支付网关与乐观锁+数据签名钱包核心">
             <span class="ach ach-pay">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 8.5 12 12l3.5-3.5M12 12v5M9 13.5h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 8.5 12 12l3.5-3.5M12 12v5M9 13.5h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
             资金安全
           </li>
         </ul>
       </div>
+
+      <div class="sidebar-edu">
+        <h2>教育与资质</h2>
+        <p class="edu-school">江西应用科技学院</p>
+        <p class="edu-meta">软件工程 · 本科 · 2017 – 2021</p>
+        <p class="edu-certs"><span>CET-4</span><span>Java 职业证书</span></p>
+      </div>
     </aside>
 
     <main>
+      <!-- ========== 1. 概览 README ========== -->
       <section class="card readme" id="overview" aria-label="个人介绍">
         <div class="card-head">
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-11Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 4.5h6M5 7.5h6M5 10.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
           <span class="mono">wusong / README.md</span>
+          <span class="head-hint">纯静态 · 零外链 · 支持 ⌘K</span>
         </div>
         <div class="card-body">
-          <h2 class="readme-title">我是伍松</h2>
-          <p class="typing-line" aria-label="AI Agent 应用开发工程师，6 年 Java 后端，确定性优先、模型兜底"><span class="typing-text">AI Agent 应用开发工程师</span><span class="typing-cursor" aria-hidden="true"></span></p>
-          <p class="self-intro">一名从 Java 后端走向 AI Agent 工程化的开发者。6 年里做过政务信创国密、支付资金安全这类<strong>不容出错</strong>的系统，现在把这些工程直觉带进 AI 产品：主导<strong>业务数据智能分析平台（ChatBI）</strong>与<strong>AI 数据治理工作台</strong>两条产品线。我相信好的 AI 应用不只是更聪明的模型，更是<strong>可控、可审计、可交付</strong>的工程。</p>
+          <div class="readme-hero">
+            <h2 class="readme-title">我是伍松</h2>
+            <p class="typing-line" aria-label="AI Agent 应用开发工程师，6 年 Java 后端，确定性优先、模型兜底"><span class="typing-prefix" aria-hidden="true">&gt;_ </span><span class="typing-text">AI Agent 应用开发工程师</span><span class="typing-cursor" aria-hidden="true"></span></p>
+          </div>
+          <p class="self-intro">一名从 Java 后端走向 AI Agent 工程化的开发者。6 年里做过政务信创国密、支付资金安全这类<strong>不容出错</strong>的系统，如今把同样的工程直觉带进 AI 产品：主导<strong>业务数据智能分析平台（ChatBI）</strong>与<strong>AI 数据治理工作台</strong>两条产品线。我相信好的 AI 应用不只是更聪明的模型，更是<strong>可控、可审计、可交付</strong>的工程。</p>
+
           <ul class="intro">
             <li>
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.5c2.5 1.5 3.5 4.5 3 8l-3 3c-3.5.5-6.5-.5-8-3l3-3c1.5-3 3-4.5 5-5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" transform="translate(1.5 1.5) scale(.82)"/><path d="M3 13c.5-1.5 1.5-2.5 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-              <span><strong>正在构建</strong> · 业务数据智能分析平台（ChatBI，2026.06 起）与 AI 数据治理工作台（2026.10 起），覆盖需求、架构、编码与评测全链路。</span>
+              <span><strong>正在构建</strong> · ChatBI 智能问数平台（2026.06 起）与 AI 数据治理工作台（2026.10 起），打通从源码/文档治理到在线受控问数的全链路。</span>
             </li>
             <li>
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.5 2.5 4v4c0 3.5 2.3 6.2 5.5 7.5 3.2-1.3 5.5-4 5.5-7.5V4L8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m5.5 8 1.8 1.8 3.2-3.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span><strong>工程信条</strong> · 确定性优先、模型兜底；权限每次单独校验，证据必须可追溯，降级不是失败而是设计。</span>
+              <span><strong>工程信条</strong> · 确定性优先、模型兜底；权限每次单独校验，证据必须核对本轮可见原文，降级不是失败而是设计。</span>
             </li>
             <li>
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m5.5 4.5-3 3.5 3 3.5M10.5 4.5l3 3.5-3 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span><strong>擅长领域</strong> · Agent 阶段化编排、指标契约与 SQL 安全、混合检索与降级、支付资金安全、国密信创改造。</span>
+              <span><strong>核心专长</strong> · 18 阶段问数编排、指标契约与多方言编译、AST SQL 安全、混合检索（RRF）降级、MCP 最小授权、Ed25519 跨系统签发。</span>
             </li>
             <li>
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v6a1.5 1.5 0 0 1-1.5 1.5H6l-3 3v-3h-.5A1.5 1.5 0 0 1 1 9.5v-6Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 5.5h6M5 8h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-              <span><strong>可以聊</strong> · AI Agent 工程化落地、ChatBI 架构设计、Java 高可靠后端，以及从 0 到 1 的产品交付。</span>
+              <span><strong>工程底座</strong> · 6 年 Java / Spring 生态，含 734.89 万省级政务信创项目国密改造、微信 5 端 + 支付宝 3 端统一支付网关与钱包核心。</span>
             </li>
             <li>
-              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span><strong>联系我</strong> · <a href="mailto:ws1137610446@163.com">ws1137610446@163.com</a> · 福州 · 开放 AI Agent 应用开发机会。</span>
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span><strong>快速导览</strong> · 下方内置 <a href="#architecture">双系统交互式架构演练台</a>（含 18 阶段 Trace 沙箱与方言切换）及 <a href="#projects">5 个可展开项目拆解</a>，可直接直观体验工程细节。</span>
             </li>
           </ul>
 
-          <div class="stat-cards" aria-label="数据亮点">
+          <div class="stat-cards" aria-label="核心数据亮点">
             <div class="stat-card sc-blue">
               <div class="stat-num"><span data-count="6">6</span><small>年+</small></div>
               <div class="stat-label">后端研发经验 · 2020 至今</div>
+              <div class="stat-sub">金融 · 政务 · 支付 · AI</div>
             </div>
             <div class="stat-card sc-purple">
               <div class="stat-num"><span data-count="2">2</span><small>个</small></div>
               <div class="stat-label">AI Agent 产品 · 0→1 主导</div>
+              <div class="stat-sub">问数与治理双端闭环</div>
             </div>
             <div class="stat-card sc-green">
               <div class="stat-num"><span data-count="18">18</span><small>阶段</small></div>
               <div class="stat-label">问数链路编排 · 逐段校验</div>
+              <div class="stat-sub">耗时观测 · 可独立取消</div>
             </div>
             <div class="stat-card sc-gold">
-              <div class="stat-num"><span data-count="8">8</span><small>项</small></div>
-              <div class="stat-label">支付网关能力 · 微信 5 端 + 支付宝 3 端</div>
+              <div class="stat-num"><span data-count="6">6</span><small>类</small></div>
+              <div class="stat-label">治理签发资产 · Ed25519 验签</div>
+              <div class="stat-sub">另建支付网关 8 项能力</div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <h3 class="section-title" id="stack">技术栈</h3>
+      <!-- ========== 2. 交互式技术栈 ========== -->
+      <section class="card" id="stack" aria-label="技术栈">
+        <div class="card-body">
+          <div class="section-head tight">
+            <h3 class="section-title no-top">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m8 1.5 6.5 3.5L8 8.5 1.5 5 8 1.5ZM1.5 8 8 11.5 14.5 8M1.5 11 8 14.5 14.5 11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+              技术栈矩阵
+            </h3>
+            <span class="section-note">点击任意标签，高亮筛选对应代表项目</span>
+          </div>
           <div class="stack-groups">
             <div class="stack-group">
               <h4>AI Agent</h4>
               <p class="badges">
-                <span class="badge" style="--c:#6db33f"><span class="k">Spring AI</span><span class="v">Alibaba</span></span>
-                <span class="badge solo" style="--c:#1f6feb">MCP</span>
-                <span class="badge solo" style="--c:#8250df">RAG 混合检索</span>
-                <span class="badge" style="--c:#00a1ea"><span class="k">Milvus</span><span class="v">向量检索</span></span>
-                <span class="badge solo" style="--c:#bf4b8a">SSE 流式</span>
-                <span class="badge solo" style="--c:#9a6700">Prompt 工程</span>
-                <span class="badge solo" style="--c:#cf222e">回归评测</span>
+                <button type="button" class="badge" data-skill="Spring AI" style="--c:#6db33f"><span class="k">Spring AI</span><span class="v">Alibaba</span></button>
+                <button type="button" class="badge solo" data-skill="MCP" style="--c:#1f6feb">MCP 最小授权</button>
+                <button type="button" class="badge solo" data-skill="RAG" style="--c:#8250df">RAG 混合检索</button>
+                <button type="button" class="badge" data-skill="RRF" style="--c:#6e40c9"><span class="k">RRF</span><span class="v">倒数排名融合</span></button>
+                <button type="button" class="badge" data-skill="Milvus" style="--c:#00a1ea"><span class="k">Milvus</span><span class="v">向量检索</span></button>
+                <button type="button" class="badge solo" data-skill="SSE" style="--c:#bf4b8a">SSE 流式取消</button>
+                <button type="button" class="badge solo" data-skill="Prompt" style="--c:#9a6700">Prompt 预算裁剪</button>
+                <button type="button" class="badge solo" data-skill="Eval" style="--c:#cf222e">冻结题集回归评测</button>
               </p>
             </div>
             <div class="stack-group">
               <h4>后端与数据</h4>
               <p class="badges">
-                <span class="badge" style="--c:#e76f00"><span class="k">Java</span><span class="v">17</span></span>
-                <span class="badge" style="--c:#6db33f"><span class="k">Spring Boot</span><span class="v">3.5</span></span>
-                <span class="badge solo" style="--c:#6db33f">Spring Cloud</span>
-                <span class="badge solo" style="--c:#c7254e">MyBatis-Plus</span>
-                <span class="badge" style="--c:#4479a1"><span class="k">MySQL</span><span class="v">8</span></span>
-                <span class="badge solo" style="--c:#c74634">达梦 DM8</span>
-                <span class="badge" style="--c:#dc382d"><span class="k">Redis</span><span class="v">7</span></span>
-                <span class="badge solo" style="--c:#2f74c0">Nacos</span>
-              </p>
-            </div>
-            <div class="stack-group">
-              <h4>前端与全栈</h4>
-              <p class="badges">
-                <span class="badge" style="--c:#42b883"><span class="k">Vue</span><span class="v">3</span></span>
-                <span class="badge" style="--c:#61dafb;--on:#1f2328"><span class="k">React</span><span class="v">18</span></span>
-                <span class="badge" style="--c:#3178c6"><span class="k">TypeScript</span><span class="v">5</span></span>
-                <span class="badge" style="--c:#5fa04e"><span class="k">Node.js</span><span class="v">20</span></span>
-                <span class="badge solo" style="--c:#404040">Fastify</span>
-              </p>
-            </div>
-            <div class="stack-group">
-              <h4>工程与交付</h4>
-              <p class="badges">
-                <span class="badge solo" style="--c:#2496ed">Docker</span>
-                <span class="badge solo" style="--c:#d24939">Jenkins</span>
-                <span class="badge solo" style="--c:#333333">Linux</span>
-                <span class="badge solo" style="--c:#f05033">Git</span>
-                <span class="badge solo" style="--c:#1f6feb">Qoder Agent SDK</span>
+                <button type="button" class="badge" data-skill="Java" style="--c:#e76f00"><span class="k">Java</span><span class="v">8 / 17</span></button>
+                <button type="button" class="badge" data-skill="Spring Boot" style="--c:#6db33f"><span class="k">Spring Boot</span><span class="v">3.5</span></button>
+                <button type="button" class="badge solo" data-skill="Spring Cloud" style="--c:#56a332">Spring Cloud / Alibaba</button>
+                <button type="button" class="badge solo" data-skill="Gateway" style="--c:#4a8f29">Gateway · Feign · Nacos</button>
+                <button type="button" class="badge solo" data-skill="MyBatis-Plus" style="--c:#c7254e">MyBatis-Plus</button>
+                <button type="button" class="badge" data-skill="MySQL" style="--c:#4479a1"><span class="k">MySQL</span><span class="v">8</span></button>
+                <button type="button" class="badge solo" data-skill="DM8" style="--c:#c74634">达梦 DM8</button>
+                <button type="button" class="badge" data-skill="Redis" style="--c:#dc382d"><span class="k">Redis</span><span class="v">Redisson</span></button>
+                <button type="button" class="badge solo" data-skill="SQL Security" style="--c:#0969da">SQL AST 安全</button>
               </p>
             </div>
             <div class="stack-group">
               <h4>信创与安全</h4>
               <p class="badges">
-                <span class="badge solo" style="--c:#0e7a5f">国密 SM2/SM3/SM4</span>
-                <span class="badge solo" style="--c:#7a5c00">UKEY 证书登录</span>
-                <span class="badge solo" style="--c:#57606a">字段级加密</span>
-                <span class="badge solo" style="--c:#8250df">数据签名</span>
+                <button type="button" class="badge solo" data-skill="SM" style="--c:#0e7a5f">国密 SM2/SM3/SM4</button>
+                <button type="button" class="badge solo" data-skill="UKEY" style="--c:#7a5c00">UKEY 证书登录</button>
+                <button type="button" class="badge solo" data-skill="Crypto" style="--c:#57606a">字段级加密</button>
+                <button type="button" class="badge" data-skill="Ed25519" style="--c:#8250df"><span class="k">Ed25519</span><span class="v">HMAC 签发</span></button>
+                <button type="button" class="badge solo" data-skill="Payment" style="--c:#9a6700">微信 V3 / 支付宝 RSA</button>
               </p>
+            </div>
+            <div class="stack-group">
+              <h4>前端与全栈</h4>
+              <p class="badges">
+                <button type="button" class="badge" data-skill="Vue" style="--c:#42b883"><span class="k">Vue</span><span class="v">3</span></button>
+                <button type="button" class="badge" data-skill="React" style="--c:#61dafb;--on:#1f2328"><span class="k">React</span><span class="v">18</span></button>
+                <button type="button" class="badge" data-skill="TypeScript" style="--c:#3178c6"><span class="k">TypeScript</span><span class="v">5</span></button>
+                <button type="button" class="badge" data-skill="Node.js" style="--c:#5fa04e"><span class="k">Node.js</span><span class="v">20</span></button>
+                <button type="button" class="badge solo" data-skill="Fastify" style="--c:#404040">Fastify</button>
+              </p>
+            </div>
+            <div class="stack-group">
+              <h4>工程与交付</h4>
+              <p class="badges">
+                <button type="button" class="badge solo" data-skill="Docker" style="--c:#2496ed">Docker</button>
+                <button type="button" class="badge solo" data-skill="Jenkins" style="--c:#d24939">Jenkins</button>
+                <button type="button" class="badge solo" data-skill="Linux" style="--c:#3b434b">Linux · Shell</button>
+                <button type="button" class="badge solo" data-skill="Git" style="--c:#f05033">Git</button>
+                <button type="button" class="badge solo" data-skill="Qoder SDK" style="--c:#1f6feb">Qoder Agent SDK</button>
+              </p>
+            </div>
+          </div>
+          <div class="stack-filter-note" id="stack-filter-note" hidden>
+            <span>当前筛选：<strong id="stack-filter-label"></strong>（命中 <strong id="stack-filter-count">0</strong> 个项目）</span>
+            <button type="button" class="link-btn" id="stack-filter-clear">清除筛选</button>
+            <a class="link-btn" href="#projects">查看匹配项目 ↓</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 3. 王牌亮点：双系统交互式架构演练台 ========== -->
+      <section class="card workbench" id="architecture" aria-label="AI Agent 双系统交互式架构演练台">
+        <div class="card-head workbench-head">
+          <div class="wb-head-left">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="2.5" width="5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.5" y="2.5" width="5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="5.5" y="10" width="5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 4.5h3M4 6.5V8.5h4V10M12 6.5V8.5H8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <span class="mono">architecture-playground</span>
+            <span class="sim-badge">交互架构演练 · 模拟演示数据</span>
+          </div>
+          <span class="head-hint">点击模块 / 切换场景 / 体验方言编译</span>
+        </div>
+
+        <div class="card-body">
+          <div class="wb-intro">
+            <h3>AI Agent 双系统闭环架构 · 交互演练台</h3>
+            <p>不靠口号描述架构：左侧<strong>治理工作台</strong>离线消化源码、表结构与文档并签发可信资产包；右侧<strong>ChatBI 问数平台</strong>在线按 18 阶段受控执行。点选下方标签，可直接探索设计边界、模拟问数 Trace 与 MySQL / 达梦方言差异。</p>
+          </div>
+
+          <div class="wb-tabs" role="tablist" aria-label="架构演练视图">
+            <button class="wb-tab active" type="button" role="tab" id="tab-diagram" aria-selected="true" aria-controls="panel-diagram" data-wb-tab="diagram">
+              <span class="tab-idx">01</span>双系统闭环架构
+            </button>
+            <button class="wb-tab" type="button" role="tab" id="tab-trace" aria-selected="false" aria-controls="panel-trace" data-wb-tab="trace">
+              <span class="tab-idx">02</span>ChatBI 18 阶段 Trace 沙箱
+            </button>
+            <button class="wb-tab" type="button" role="tab" id="tab-gov" aria-selected="false" aria-controls="panel-gov" data-wb-tab="gov">
+              <span class="tab-idx">03</span>治理证据与验签交付
+            </button>
+          </div>
+
+          <!-- Tab 1: Interactive SVG Architecture Diagram -->
+          <div class="wb-panel active" role="tabpanel" id="panel-diagram" aria-labelledby="tab-diagram">
+            <div class="arch-stage">
+              <svg class="arch-svg" viewBox="0 0 920 356" role="img" aria-label="AI 数据治理工作台、可信签名交付桥与 ChatBI 智能问数平台的双系统闭环架构图">
+                <defs>
+                  <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="svg-arrow-blue"/>
+                  </marker>
+                  <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="svg-arrow-purple"/>
+                  </marker>
+                  <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="svg-arrow-green"/>
+                  </marker>
+                </defs>
+
+                <!-- Zone 1: Governance Workbench -->
+                <rect x="14" y="16" width="276" height="324" rx="10" class="svg-zone svg-zone-purple"/>
+                <text x="30" y="42" class="svg-zone-title">离线治理端 · AI 数据治理工作台</text>
+                <text x="30" y="59" class="svg-zone-sub">TS · React · Fastify · Qoder Agent SDK</text>
+
+                <!-- Zone 2: Signed Bridge -->
+                <rect x="316" y="64" width="166" height="228" rx="10" class="svg-zone svg-zone-gold"/>
+                <text x="399" y="88" text-anchor="middle" class="svg-zone-title svg-gold-text">可信交付桥</text>
+                <text x="399" y="105" text-anchor="middle" class="svg-zone-sub">跨系统资产签发与预检</text>
+
+                <!-- Zone 3: ChatBI Runtime -->
+                <rect x="508" y="16" width="398" height="324" rx="10" class="svg-zone svg-zone-blue"/>
+                <text x="524" y="42" class="svg-zone-title">在线问数端 · 业务数据智能分析平台</text>
+                <text x="524" y="59" class="svg-zone-sub">Java 17 · Spring Boot 3.5 · Spring AI Alibaba · Vue 3</text>
+
+                <!-- Connectors (animated flow lines) -->
+                <path d="M 152 126 L 152 146" class="svg-flow flow-purple" marker-end="url(#arrowPurple)"/>
+                <path d="M 152 208 L 152 224" class="svg-flow flow-purple" marker-end="url(#arrowPurple)"/>
+                <path d="M 274 252 L 328 196" class="svg-flow flow-purple" marker-end="url(#arrowPurple)"/>
+                <path d="M 470 190 L 524 140" class="svg-flow flow-blue" marker-end="url(#arrowBlue)"/>
+                <path d="M 690 100 L 716 100" class="svg-flow flow-blue" marker-end="url(#arrowBlue)"/>
+                <path d="M 608 158 L 608 178" class="svg-flow flow-blue" marker-end="url(#arrowBlue)"/>
+                <path d="M 804 158 L 804 178" class="svg-flow flow-blue" marker-end="url(#arrowBlue)"/>
+                <path d="M 690 208 L 716 208" class="svg-flow flow-green" marker-end="url(#arrowGreen)"/>
+                <path d="M 608 238 L 608 258" class="svg-flow flow-green" marker-end="url(#arrowGreen)"/>
+                <path d="M 804 238 L 804 258" class="svg-flow flow-green" marker-end="url(#arrowGreen)"/>
+                <path d="M 690 288 L 716 288" class="svg-flow flow-blue" marker-end="url(#arrowBlue)"/>
+
+                <!-- Clickable Nodes: Left Zone -->
+                <g class="arch-node active" tabindex="0" role="button" data-node="gov-sources" aria-label="查看多源输入与 MCP 采样模块详情">
+                  <rect x="30" y="76" width="244" height="50" rx="7" class="svg-node-box"/>
+                  <text x="44" y="97" class="svg-node-title">① 多源输入 &amp; MCP 只读采样</text>
+                  <text x="44" y="114" class="svg-node-desc">Git 冻结提交 · 默认 5 行/≤20 · 敏感列掩码</text>
+                </g>
+
+                <g class="arch-node" tabindex="0" role="button" data-node="gov-proxy" aria-label="查看工具代理审批与最小授权模块详情">
+                  <rect x="30" y="148" width="244" height="60" rx="7" class="svg-node-box"/>
+                  <text x="44" y="170" class="svg-node-title">② 工具代理审批 &amp; 三层授权</text>
+                  <text x="44" y="187" class="svg-node-desc">直连查库永久拒绝 · 资料仅作输入防注入</text>
+                  <text x="44" y="201" class="svg-node-meta">目录 ∩ 空间授权 ∩ 绑定版本</text>
+                </g>
+
+                <g class="arch-node" tabindex="0" role="button" data-node="gov-audit" aria-label="查看证据核验与并发版本控制模块详情">
+                  <rect x="30" y="226" width="244" height="60" rx="7" class="svg-node-box"/>
+                  <text x="44" y="248" class="svg-node-title">③ 证据核验 &amp; 版本租约控制</text>
+                  <text x="44" y="265" class="svg-node-desc">路径/行号核对原文 · 冲突转人工确认</text>
+                  <text x="44" y="279" class="svg-node-meta">行锁 + baseVersion+1 · 租约恢复</text>
+                </g>
+
+                <!-- Feedback note -->
+                <text x="152" y="316" text-anchor="middle" class="svg-foot-note">撤权后列表 / 详情 / 下载 / 订阅同步收紧</text>
+
+                <!-- Clickable Node: Bridge -->
+                <g class="arch-node" tabindex="0" role="button" data-node="bridge-sign" aria-label="查看数字签名交付包模块详情">
+                  <rect x="330" y="122" width="138" height="148" rx="8" class="svg-node-box svg-node-gold"/>
+                  <text x="399" y="148" text-anchor="middle" class="svg-node-title">④ 签名交付包</text>
+                  <text x="399" y="168" text-anchor="middle" class="svg-node-desc">6 类资产打包</text>
+                  <text x="399" y="186" text-anchor="middle" class="svg-node-meta">Ed25519 验签</text>
+                  <text x="399" y="202" text-anchor="middle" class="svg-node-meta">SHA-256 摘要</text>
+                  <text x="399" y="218" text-anchor="middle" class="svg-node-meta">HMAC 计划令牌</text>
+                  <text x="399" y="236" text-anchor="middle" class="svg-node-desc">目标指纹 &amp; 基线</text>
+                  <text x="399" y="253" text-anchor="middle" class="svg-node-meta">4 类可写 · 2 类只读</text>
+                </g>
+
+                <!-- Clickable Nodes: Right Zone (ChatBI) -->
+                <g class="arch-node" tabindex="0" role="button" data-node="bi-pipeline" aria-label="查看 18 阶段问数编排模块详情">
+                  <rect x="524" y="76" width="166" height="82" rx="7" class="svg-node-box"/>
+                  <text x="536" y="99" class="svg-node-title">⑤ 18 阶段编排</text>
+                  <text x="536" y="117" class="svg-node-desc">意图 · 路由 · 校验</text>
+                  <text x="536" y="133" class="svg-node-desc">逐段耗时与拒绝分流</text>
+                  <text x="536" y="149" class="svg-node-meta">指标优先 · 模板次之</text>
+                </g>
+
+                <g class="arch-node" tabindex="0" role="button" data-node="bi-retrieval" aria-label="查看混合检索与降级模块详情">
+                  <rect x="718" y="76" width="172" height="82" rx="7" class="svg-node-box"/>
+                  <text x="730" y="99" class="svg-node-title">⑥ 混合检索 &amp; 降级</text>
+                  <text x="730" y="117" class="svg-node-desc">授权表预筛 + 补关联</text>
+                  <text x="730" y="133" class="svg-node-desc">关键词 + Milvus RRF</text>
+                  <text x="730" y="149" class="svg-node-meta">k=60 · 不可用则回退</text>
+                </g>
+
+                <g class="arch-node" tabindex="0" role="button" data-node="bi-compiler" aria-label="查看指标契约与方言编译模块详情">
+                  <rect x="524" y="180" width="166" height="58" rx="7" class="svg-node-box"/>
+                  <text x="536" y="203" class="svg-node-title">⑦ 指标契约编译</text>
+                  <text x="536" y="221" class="svg-node-desc">MySQL / DM8 双参数方言</text>
+                </g>
+
+                <g class="arch-node" tabindex="0" role="button" data-node="bi-guard" aria-label="查看 SQL 安全与结果可信模块详情">
+                  <rect x="718" y="180" width="172" height="58" rx="7" class="svg-node-box svg-node-green"/>
+                  <text x="730" y="203" class="svg-node-title">⑧ AST SQL 安全门禁</text>
+                  <text x="730" y="221" class="svg-node-desc">只读 · 行列权限 · 掩码</text>
+                </g>
+
+                <g class="arch-node" tabindex="0" role="button" data-node="bi-sse" aria-label="查看 SSE 流式与可取消执行模块详情">
+                  <rect x="524" y="260" width="166" height="58" rx="7" class="svg-node-box"/>
+                  <text x="536" y="283" class="svg-node-title">⑨ SSE 流式 &amp; 取消</text>
+                  <text x="536" y="301" class="svg-node-desc">独立取消 + JDBC cancel</text>
+                </g>
+
+                <g class="arch-node" tabindex="0" role="button" data-node="bi-eval" aria-label="查看评测与可观测模块详情">
+                  <rect x="718" y="260" width="172" height="58" rx="7" class="svg-node-box"/>
+                  <text x="730" y="283" class="svg-node-title">⑩ 评测 &amp; 可观测</text>
+                  <text x="730" y="301" class="svg-node-desc">三类题集 · P50/P95 · 成本</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="arch-detail" id="arch-detail" aria-live="polite">
+              <div class="ad-head">
+                <span class="ad-badge" id="ad-badge">治理工作台 · ①</span>
+                <h4 id="ad-title">多源输入 &amp; MCP 只读采样</h4>
+                <button type="button" class="link-btn" id="ad-jump-btn" data-wb-goto="gov">前往治理流程演练 →</button>
+              </div>
+              <div class="ad-grid">
+                <div>
+                  <h5>核心工程机制</h5>
+                  <p id="ad-mech">通过 MCP 向智能体提供受控资料读取：Git 来源冻结到具体提交（commit）；关系库采样仅接受受控表名、列集合和行数，默认 5 行、上限 20 行、单单元格限制 256 字符。</p>
+                </div>
+                <div>
+                  <h5>安全防呆边界</h5>
+                  <p id="ad-guard">MySQL 路径对命中敏感规则的列直接投影掩码，避免原值进入模型上下文；同时明确标注“采样不等于业务统计”，不能据少量样例推断完整枚举值。</p>
+                </div>
+                <div>
+                  <h5>架构取舍思考</h5>
+                  <p id="ad-trade">离线提前完成读源码、对齐口径与人工审核，代价是有发布时间差和版本冲突——因此配套设计差异预览、签发回执与基线核对。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: ChatBI 18-Stage Trace Sandbox -->
+          <div class="wb-panel" role="tabpanel" id="panel-trace" aria-labelledby="tab-trace" hidden>
+            <div class="trace-toolbar">
+              <div class="scenario-pills" role="group" aria-label="选择模拟问数场景">
+                <button type="button" class="sc-btn active" data-scenario="template">① 固定模板命中</button>
+                <button type="button" class="sc-btn" data-scenario="metric">② 指标编译 + 方言对比</button>
+                <button type="button" class="sc-btn" data-scenario="guard">③ 安全门禁拦截</button>
+                <button type="button" class="sc-btn" data-scenario="degrade">④ 向量降级 + 混合问句</button>
+              </div>
+              <div class="trace-actions">
+                <button type="button" class="act-btn play" id="trace-play-btn">▶ 逐步回放</button>
+                <button type="button" class="act-btn stop" id="trace-cancel-btn">⏹ 模拟取消</button>
+              </div>
+            </div>
+
+            <div class="trace-prompt-bar">
+              <span class="prompt-tag">用户提问</span>
+              <span class="prompt-text" id="trace-question">「福建有多少条有效状态的证书记录？」</span>
+              <span class="route-pill" id="trace-route-pill">路径：固定模板命中</span>
+            </div>
+
+            <div class="trace-pipeline-strip" id="trace-stages" aria-label="18 阶段问数流水线分组节点">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="trace-output-grid">
+              <div class="trace-box">
+                <div class="trace-box-head">
+                  <span id="trace-stage-title">当前检视阶段</span>
+                  <span class="tb-meta" id="trace-stage-status">就绪</span>
+                </div>
+                <p class="trace-stage-desc" id="trace-stage-detail"></p>
+                <ul class="trace-checklist" id="trace-checklist"></ul>
+              </div>
+
+              <div class="trace-box sql-box">
+                <div class="trace-box-head">
+                  <span id="sql-box-title">参数化 SQL / 安全决策视图</span>
+                  <div class="dialect-switch" id="dialect-switch" role="group" aria-label="切换数据库方言">
+                    <button type="button" class="dl-btn active" data-dialect="mysql">MySQL 8</button>
+                    <button type="button" class="dl-btn" data-dialect="dm8">达梦 DM8</button>
+                  </div>
+                </div>
+                <pre class="sql-code"><code id="trace-sql-output"></code></pre>
+                <div class="trace-quality" id="trace-quality-note"></div>
+              </div>
+            </div>
+            <p class="wb-disclaimer">注：以上为<strong>交互式架构演练（模拟数据）</strong>，表名/列名/SQL 结构用于展示真实编排逻辑、双库方言差异与安全防呆策略，不含真实生产数据。</p>
+          </div>
+
+          <!-- Tab 3: Governance Workbench 5-Step Flow -->
+          <div class="wb-panel" role="tabpanel" id="panel-gov" aria-labelledby="tab-gov" hidden>
+            <div class="gov-steps" id="gov-steps" role="tablist" aria-label="AI 数据治理工作台 5 步流程">
+              <button type="button" class="gov-step active" role="tab" aria-selected="true" data-gov-step="0">
+                <span class="gs-num">01</span>
+                <span class="gs-label">三层授权与采样</span>
+              </button>
+              <button type="button" class="gov-step" role="tab" aria-selected="false" data-gov-step="1">
+                <span class="gs-num">02</span>
+                <span class="gs-label">运行与工具代理</span>
+              </button>
+              <button type="button" class="gov-step" role="tab" aria-selected="false" data-gov-step="2">
+                <span class="gs-num">03</span>
+                <span class="gs-label">证据核验与冲突</span>
+              </button>
+              <button type="button" class="gov-step" role="tab" aria-selected="false" data-gov-step="3">
+                <span class="gs-num">04</span>
+                <span class="gs-label">版本并发与恢复</span>
+              </button>
+              <button type="button" class="gov-step" role="tab" aria-selected="false" data-gov-step="4">
+                <span class="gs-num">05</span>
+                <span class="gs-label">签名交付与联验</span>
+              </button>
+            </div>
+
+            <div class="gov-detail" id="gov-detail" aria-live="polite">
+              <!-- Populated by JS -->
             </div>
           </div>
         </div>
       </section>
 
-      <section class="pins-section" id="projects" aria-label="置顶项目">
+      <!-- ========== 4. 代表项目 ========== -->
+      <section class="pins-section" id="projects" aria-label="代表项目">
         <div class="section-head">
-          <h3 class="section-title">
+          <h3 class="section-title no-top">
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M9.5 1.5 14.5 6.5l-2.5.5-2 4.5-2-2-4 4-.5-.5 4-4-2-2 4.5-2 .5-2.5Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
-            置顶项目
+            代表项目
           </h3>
-          <span class="section-note">均为工作项目 · 线上站点需相应账号访问</span>
+          <div class="proj-filters" role="group" aria-label="按项目类别筛选">
+            <button type="button" class="pf-btn active" data-proj-cat="all">全部 <span>5</span></button>
+            <button type="button" class="pf-btn" data-proj-cat="ai">AI Agent <span>2</span></button>
+            <button type="button" class="pf-btn" data-proj-cat="backend">高可靠后端 <span>3</span></button>
+          </div>
         </div>
-        <div class="pins">
-          <article class="repo flagship">
+        <p class="section-note proj-subnote">均为工作项目 · 线上站点需相应账号访问 · 点击任意卡片底部可展开完整技术拆解</p>
+
+        <div class="pins" id="projects-grid">
+          <!-- Project 1: ChatBI -->
+          <article class="repo flagship" id="proj-chatbi" data-cat="ai" data-skills="Spring AI,MCP,RAG,RRF,Milvus,SSE,Prompt,Eval,Java,Spring Boot,MySQL,DM8,Redis,SQL Security,Vue,TypeScript,Docker,Jenkins,Linux,Git">
             <div class="repo-top">
-              <h4><a href="https://ws.ufood.cn/admin/" target="_blank" rel="noopener">业务数据智能分析平台（ChatBI）</a></h4>
+              <div>
+                <span class="flag-label">旗舰 AI Agent 产品 · 0→1 独立交付问数链路</span>
+                <h4><a href="https://ws.ufood.cn/admin/" target="_blank" rel="noopener">业务数据智能分析平台（ChatBI）</a></h4>
+              </div>
               <span class="pill">AI Agent</span>
             </div>
-            <p class="repo-desc">面向企业政务场景的自然语言查数平台。指标契约与方言编译、混合检索与降级、SQL 安全与结果可信、SSE 流式交互、评测与可观测，问数能力已投入实际业务试用。</p>
+            <p class="repo-desc">面向企业与政务场景的自然语言查数平台，支持查数据、算指标、多维分析与规则问答，同时覆盖财务快照计算与经营驾驶舱（仪表盘、定时刷新、阈值告警），问数能力已投入实际业务试用。</p>
             <p class="chips" aria-label="技术亮点">
               <span class="chip">18 阶段编排</span>
               <span class="chip">指标契约编译</span>
-              <span class="chip">混合检索降级</span>
-              <span class="chip">SQL 安全</span>
+              <span class="chip">MySQL / DM8 双编译</span>
+              <span class="chip">RRF 混合检索降级</span>
+              <span class="chip">AST SQL 安全</span>
               <span class="chip">SSE 可取消</span>
-              <span class="chip">回归评测</span>
+              <span class="chip">冻结题集评测</span>
             </p>
             <div class="repo-meta">
-              <span class="lang"><span class="dot" style="--c:#b07219"></span>Java 17 · Spring AI Alibaba · Vue 3</span>
+              <span class="lang"><span class="dot" style="--c:#8250df"></span>Java 17 · Spring Boot 3.5 · Spring AI Alibaba · Vue 3</span>
               <span class="repo-time">2026.06 – 至今</span>
+            </div>
+            <div class="repo-actions">
+              <button type="button" class="expand-btn" aria-expanded="false" aria-controls="detail-chatbi">
+                <span>展开 7 项核心技术拆解</span>
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <a class="act-link" href="#architecture" data-jump-trace="metric">在沙箱体验链路</a>
               <a class="visit" href="https://ws.ufood.cn/admin/" target="_blank" rel="noopener">访问站点
                 <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M6 4H3.5A1.5 1.5 0 0 0 2 5.5v7A1.5 1.5 0 0 0 3.5 14h7a1.5 1.5 0 0 0 1.5-1.5V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
+            <div class="repo-detail" id="detail-chatbi" hidden>
+              <ul>
+                <li><strong>Agent 阶段化编排：</strong>拆成 18 个阶段（数据源选择、Schema 检索、语义层、指标路由、SQL 模板路由、指标编译、Prompt 构建、计划生成、SQL 校验、执行、质量、分析、响应等），逐阶段校验并记录耗时；优先已审核指标与固定模板，其余才交模型规划，明确区分未匹配、需补条件与拒绝。</li>
+                <li><strong>指标契约与方言编译：</strong>用结构化规则约束度量、聚合、可分组维度与时间粒度；仅已审核锁定指标走确定性编译，由 MySQL、达梦方言编译器生成参数化 SQL；表名、列名与排序方向只来自受控元数据和枚举。</li>
+                <li><strong>混合检索与降级：</strong>表结构按授权预筛并补齐关系表；术语、指标与 SQL 示例走关键词 + Milvus 向量混合检索，以倒数排名融合（k=60）排序；向量服务不可用时记录降级原因并回退确定性结果；语义包导入校验签名、目标指纹与基线。</li>
+                <li><strong>工具调用与上下文管理：</strong>基于 Spring AI Alibaba 组装模型、工具与指令，按角色限制可用工具与模型/工具调用次数上限，单次工具执行设超时；会话按线程保持状态，用户权限每次单独校验。</li>
+                <li><strong>SQL 安全与结果可信度：</strong>AST 解析校验单条、只读与危险结构，按授权核对表与列，受限列拒绝或掩码，行级权限改写条件，叠加行数上限（多取 1 行判截断）、超时与只读连接；对重复计数、缺基期、结果截断给出风险提示。</li>
+                <li><strong>流式交互与取消：</strong>SSE 推送阶段进度，取消走独立请求；执行端在阶段边界检查取消信号并对运行中 JDBC 语句调用取消与超时控制，避免页面已停而查询仍在跑。</li>
+                <li><strong>评测、可观测与模型治理：</strong>冻结题集回归评测区分应回答、应澄清、应拒绝三类用例，校验选表、SQL 约束、返回列与行数并支持批次对比；按阶段统计 P50/P95 耗时与错误分布；记录 token、成本、时延与降级原因；多模型统一接入，Prompt 模板带语法校验与预算裁剪。</li>
+              </ul>
+            </div>
           </article>
-          <article class="repo flagship">
+
+          <!-- Project 2: Governance Workbench -->
+          <article class="repo flagship" id="proj-gov" data-cat="ai" data-skills="TypeScript,React,Node.js,Fastify,MySQL,Qoder SDK,MCP,Ed25519,Crypto,Docker,Jenkins,Linux,Git">
             <div class="repo-top">
-              <h4><a href="https://shop.ufood.cn/" target="_blank" rel="noopener">AI 数据治理工作台</a></h4>
+              <div>
+                <span class="flag-label">旗舰 AI Agent 产品 · 可审计资产治理闭环</span>
+                <h4><a href="https://shop.ufood.cn/" target="_blank" rel="noopener">AI 数据治理工作台</a></h4>
+              </div>
               <span class="pill">AI Agent</span>
             </div>
-            <p class="repo-desc">用 AI 智能体分析业务系统源码、库表结构与业务文档，把分散资料里的业务规则与统计口径整理成可审核、可追溯的数据资产，按版本交付给分析平台复用。</p>
+            <p class="repo-desc">用 AI 智能体分析业务系统源码、库表结构与业务文档，把分散资料里的业务规则与统计口径整理成可审核、可追溯的数据资产，按签名版本交付给 ChatBI 问数平台复用。</p>
             <p class="chips" aria-label="技术亮点">
-              <span class="chip">工具调用管控</span>
+              <span class="chip">Task / Run 模型</span>
+              <span class="chip">工具代理审批</span>
               <span class="chip">MCP 最小授权</span>
-              <span class="chip">证据追溯</span>
-              <span class="chip">版本并发</span>
-              <span class="chip">签名交付</span>
+              <span class="chip">行级证据追溯</span>
+              <span class="chip">行锁 + 租约恢复</span>
+              <span class="chip">Ed25519 签发</span>
             </p>
             <div class="repo-meta">
-              <span class="lang"><span class="dot" style="--c:#3178c6"></span>TypeScript · React · Fastify · Qoder Agent SDK</span>
+              <span class="lang"><span class="dot" style="--c:#3178c6"></span>TypeScript · React · Fastify · MySQL · Qoder Agent SDK</span>
               <span class="repo-time">2026.10 – 至今</span>
+            </div>
+            <div class="repo-actions">
+              <button type="button" class="expand-btn" aria-expanded="false" aria-controls="detail-gov">
+                <span>展开 6 项核心技术拆解 + 联验结果</span>
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <a class="act-link" href="#architecture" data-jump-wb="gov">查看 5 步演练</a>
               <a class="visit" href="https://shop.ufood.cn/" target="_blank" rel="noopener">访问站点
                 <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M6 4H3.5A1.5 1.5 0 0 0 2 5.5v7A1.5 1.5 0 0 0 3.5 14h7a1.5 1.5 0 0 0 1.5-1.5V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
-          </article>
-          <article class="repo">
-            <div class="repo-top">
-              <h4>福建“农业云131”信息工程（二期）</h4>
-              <span class="pill">政务</span>
+            <div class="repo-detail" id="detail-gov" hidden>
+              <ul>
+                <li><strong>任务与运行模型：</strong>Task 保存目标、资料与成果，每次执行为独立 Run（自有状态、操作者、来源快照与事件）；重试新建运行并重新校验授权；重复提交按 24h 幂等键重放，同键异参判冲突。</li>
+                <li><strong>工具调用管控：</strong>服务端注册审批回调并经工具代理转发，每次调用前校验本轮授权与冻结范围；数据库直连查询在代理层永久拒绝，模型仅拿到按用途隔离的凭据；资料内容只作输入、不作指令。</li>
+                <li><strong>MCP 接入与最小授权：</strong>Git 来源冻结到提交，库表采样默认 5 行、上限 20 行、单格 ≤256 字符并对敏感列掩码；目录、空间授权与绑定版本三层取交集，撤权后列表、详情、下载与订阅同步收紧。</li>
+                <li><strong>证据追溯与审核：</strong>模型提交的路径与行范围由服务端核对本轮可见原文，防伪造证据或引用过期代码；结构错误与业务定义冲突分开处理，冲突保留证据转人工确认，校验通过方可定稿。</li>
+                <li><strong>版本、并发与恢复：</strong>成果修订用行锁 + 版本号防并发覆盖，冲突展示差异由人确认；运行执行权带持有者、租约代次与过期时间，进程重启后旧执行器写终态被判过期；事件流按代次与序号续接。</li>
+                <li><strong>跨系统交付：</strong>术语、指标、SQL 示例、SQL 模板、字段说明、枚举映射六类成果打包为 Ed25519 数字签名文件，接收端验签并核对摘要；导入前预检范围/权限/差异（整包流程支持前 4 类按规则写，后 2 类只读对比），写入前比对目标指纹并识别版本倒退。</li>
+                <li><strong>开发环境联验结果：</strong>在开发环境完成六类成果签发并导入问数平台，四个指定问题的结果与独立分组统计逐题一致（一题走固定模板，一题走指标编译，另两题以术语与 SQL 示例作参考）。</li>
+              </ul>
             </div>
-            <p class="repo-desc">省级农业农村厅政务系统群，参与 6 个子系统后端开发与公司基础框架共建：国密信创底座、政务服务总线与电子证照、申报材料生成引擎。</p>
+          </article>
+
+          <!-- Project 3: Agriculture Cloud 131 -->
+          <article class="repo" id="proj-agri131" data-cat="backend" data-skills="Java,Spring Boot,Spring Cloud,Gateway,MyBatis-Plus,DM8,MySQL,Redis,SM,UKEY,Crypto,Docker,Jenkins,Linux">
+            <div class="repo-top">
+              <div>
+                <h4>福建“农业云131”信息工程（二期）</h4>
+              </div>
+              <span class="pill">政务信创</span>
+            </div>
+            <p class="repo-desc">省级农业农村厅政务系统群（中标额 734.89 万元），参与 6 个子系统后端开发与公司基础框架共建：从零构建国密信创底座、政务服务总线与电子证照、策略+工厂申报材料生成引擎。</p>
+            <p class="chips">
+              <span class="chip">SM2/SM3/SM4 国密</span>
+              <span class="chip">UKEY 证书登录</span>
+              <span class="chip">达梦 DM8 探测器</span>
+              <span class="chip">iText 材料引擎</span>
+            </p>
             <div class="repo-meta">
-              <span class="lang"><span class="dot" style="--c:#b07219"></span>Java 8 · Spring Cloud Alibaba · 达梦 DM8</span>
+              <span class="lang"><span class="dot" style="--c:#0969da"></span>Java 8 · Spring Cloud Alibaba · 达梦 DM8 · Nacos</span>
               <span class="repo-time">2024.12 – 至今</span>
             </div>
+            <div class="repo-actions">
+              <button type="button" class="expand-btn" aria-expanded="false" aria-controls="detail-agri131">
+                <span>展开工程细节</span>
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <div class="repo-detail" id="detail-agri131" hidden>
+              <ul>
+                <li><strong>基础框架与国密信创底座：</strong>从零建设公司基础框架国密模块，对接省密码服务平台提供 SM2/SM3/SM4 加解密、哈希与 MAC，实现实体字段级加密与 UKEY 证书登录（SM2 验签 + PIN 重试锁定）；自研达梦主键元数据探测器兼容 DM 与 MySQL 差异并带降级兜底；沉淀注解 + AOP 操作日志、防重提交拦截器与编程式事务模板，在 6 个子系统推进国密数据签名（多线程分页清洗 + 定时补偿）。</li>
+                <li><strong>政务服务总线与电子证照：</strong>打通农机鉴定与省政务服务总线办件、受理、办件数据、办结四环节推送，加前置拦截与幂等校验，将同步事务推送改为提交后异步，消除期满注册接口慢；完成鉴定证书与电子证照生成、标志图形合成。</li>
+                <li><strong>申报材料生成引擎：</strong>以策略 + 工厂模式重构，Spring 注入全部策略 Bean 自动装配（重复启动即失败）；占位符常量池严格对齐 Word 模板，iText 拼装复杂表格与照片页（中文子集字体多级缓存），并行生成后 ZIP 打包覆盖四类申报表。</li>
+                <li><strong>业务系统与流程配置：</strong>负责品种区域试验、美丽乡村申报监测、植物检疫、统计调查等子系统后端，支撑线上投票、现场检查整改闭环、跨子系统动态流程节点页签与表单树状态聚合。</li>
+              </ul>
+            </div>
           </article>
-          <article class="repo">
+
+          <!-- Project 4: Green Food Certification -->
+          <article class="repo" id="proj-greenfood" data-cat="backend" data-skills="Java,Spring Boot,Spring Cloud,Gateway,MyBatis-Plus,MySQL,Redis,Vue,Spring AI">
             <div class="repo-top">
-              <h4>中国绿色食品发展中心审核认证系统</h4>
+              <div>
+                <h4>中国绿色食品发展中心审核认证系统</h4>
+              </div>
               <span class="pill">审核认证</span>
             </div>
-            <p class="repo-desc">农业农村部绿色食品认证全国业务系统，主导证书台账全生命周期、检查整改与监管年检三条核心业务线，支撑部级认证业务的数据准确性。</p>
+            <p class="repo-desc">农业农村部绿色食品认证全国业务系统，主导证书台账全生命周期、检查整改与监管年检三条核心业务线，支撑部级认证业务的数据准确性与外部数据交换。</p>
+            <p class="chips">
+              <span class="chip">证书台账全生命周期</span>
+              <span class="chip">金农历史数据导入</span>
+              <span class="chip">多轮整改回溯</span>
+              <span class="chip">年检文书渲染</span>
+            </p>
             <div class="repo-meta">
-              <span class="lang"><span class="dot" style="--c:#b07219"></span>Java 8 · Spring Cloud · MyBatis-Plus</span>
+              <span class="lang"><span class="dot" style="--c:#1a7f37"></span>Java 8 · Spring Cloud · MyBatis-Plus · Vue 2</span>
               <span class="repo-time">2023.02 – 2026.09</span>
             </div>
-          </article>
-          <article class="repo wide">
-            <div class="repo-top">
-              <h4>农产品专家支持系统（支付与钱包）</h4>
-              <span class="pill">支付</span>
+            <div class="repo-actions">
+              <button type="button" class="expand-btn" aria-expanded="false" aria-controls="detail-greenfood">
+                <span>展开工程细节</span>
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
             </div>
-            <p class="repo-desc">从零搭建统一支付网关（微信 5 端 + 支付宝 3 端）与钱包核心：资金变更乐观锁 + 数据签名防篡改，余额冻结/解冻三级流转，超时补偿、对账与异常回调修复。</p>
+            <div class="repo-detail" id="detail-greenfood" hidden>
+              <ul>
+                <li><strong>证书台账核心：</strong>负责导入、清洗、确认匹配、费用同步、续展与变动记录全生命周期治理，支撑部级认证业务的证书数据准确性。</li>
+                <li><strong>外部系统数据集成：</strong>独立设计金农系统历史数据导入，支持多省数据比对与差异定位；向“云溯”提供证书查询开放接口，采用 token + Redis 鉴权。</li>
+                <li><strong>检查整改与监管年检：</strong>主导检查记录与整改说明链路重构，基于配置化流程引擎实现审核节点处理与意见整改确认，支撑多轮回溯与历史留痕；负责年检文书模板渲染（字体、SVG、复选框、图片）与颁证获证统计。</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project 5: Payment & Wallet -->
+          <article class="repo wide" id="proj-payment" data-cat="backend" data-skills="Java,Spring Boot,MyBatis-Plus,MySQL,Redis,Crypto,Payment">
+            <div class="repo-top">
+              <div>
+                <h4>农产品专家支持系统（统一支付网关与钱包核心）</h4>
+              </div>
+              <span class="pill">支付安全</span>
+            </div>
+            <p class="repo-desc">服务专家培训课程与付费咨询平台（现金/学习币购买、平台抽佣、绑卡提现）。从零搭建策略模式统一支付网关（8 项能力路由微信 5 端 + 支付宝 3 端）与高可靠钱包账务核心。</p>
+            <p class="chips">
+              <span class="chip">微信 5 端 + 支付宝 3 端</span>
+              <span class="chip">AES-GCM / RSA 验签</span>
+              <span class="chip">乐观锁 + 数据签名</span>
+              <span class="chip">冻结/解冻/扣减三段式</span>
+              <span class="chip">双触发关单与手动补偿</span>
+            </p>
             <div class="repo-meta">
-              <span class="lang"><span class="dot" style="--c:#b07219"></span>Java · Spring Boot · Redisson · 微信支付 · 支付宝</span>
+              <span class="lang"><span class="dot" style="--c:#9a6700"></span>Java · Spring Boot · Redisson · 微信支付 V3 · 支付宝</span>
               <span class="repo-time">2025.09 – 2026.04</span>
+            </div>
+            <div class="repo-actions">
+              <button type="button" class="expand-btn" aria-expanded="false" aria-controls="detail-payment">
+                <span>展开工程细节</span>
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <div class="repo-detail" id="detail-payment" hidden>
+              <ul>
+                <li><strong>统一支付网关：</strong>以策略模式定义下单、查询、关闭、通知、退款、退款查询、退款通知、账单下载 8 项能力，路由层分发微信 5 端（扫码/H5/App/公众号/小程序）与支付宝 3 端；实现微信 V3 回调验签与 AES-GCM 解密、支付宝 RSA 验签及平台证书缓存/强刷。</li>
+                <li><strong>钱包资金安全：</strong>打通课程、咨询、学习币充值三条订单链路与钱包核心；资金变更采用乐观锁 + 数据签名防篡改，余额按冻结/解冻/扣减三段式流转，冲突时重试加退避；专家绑卡提现含短信验证码、每日次数与金额风控、卡号脱敏。</li>
+                <li><strong>可靠性与补偿：</strong>超时关单做定时兜底与用户查询双触发；退款结果异步轮询兜底并加锁防轮询与回调并发；支付回调全链路留痕并提供异常回调手动补偿接口，渠道通道费可配置。</li>
+              </ul>
             </div>
           </article>
         </div>
       </section>
 
-      <section class="pins-section" id="principles" aria-label="工程理念">
+      <!-- ========== 5. 工程理念 + 高频架构追问 ========== -->
+      <section class="pins-section" id="principles" aria-label="工程理念与架构取舍">
         <div class="section-head">
-          <h3 class="section-title">
+          <h3 class="section-title no-top">
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 2.5h7l3 3v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M10 2.5v3h3M5 8h6M5 10.5h6M5 5.5h2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
             工程理念
           </h3>
-          <span class="section-note">来自项目实践的思考 · 观点而非口号</span>
+          <span class="section-note">来自项目实践的取舍 · 观点而非口号</span>
         </div>
+
         <div class="essays">
           <article class="essay essay-agent">
             <span class="essay-tag">Agent 工程化</span>
@@ -340,55 +793,139 @@
             </span>
           </article>
         </div>
+
+        <div class="card qa-card">
+          <div class="card-head">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6.2 6.2a1.8 1.8 0 1 1 2.7 1.6c-.6.3-.9.7-.9 1.4M8 11.4v.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span class="mono">engineering-faq.md</span>
+            <span class="head-hint">6 个高频架构追问 · 点击展开取舍</span>
+          </div>
+          <div class="qa-list" id="qa-list">
+            <div class="qa-item open">
+              <button type="button" class="qa-trigger" aria-expanded="true">
+                <span class="qa-idx">Q1</span>
+                <span class="qa-q">为什么把治理工作台与在线问数拆成两个独立系统，而不是问数时直接读源码？</span>
+                <svg class="qa-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="qa-body">
+                <p>在线问数面向业务人员，核心诉求是响应速度、数据权限隔离与结果稳定；治理工作台则要读源码、对齐库表结构、处理语义冲突并等待人工确认。把重计算与人工审核提前到离线端完成，再按版本签发给问数平台，能让“规则从哪来、谁审核过、查询最终用了哪一版”三件事分别可追溯。代价是有发布时间差和版本冲突，因此我们配套做了差异预览、基线比对与目标指纹校验。</p>
+              </div>
+            </div>
+
+            <div class="qa-item">
+              <button type="button" class="qa-trigger" aria-expanded="false">
+                <span class="qa-idx">Q2</span>
+                <span class="qa-q">指标编译失败时，为什么不能一律回退给大模型自由生成 SQL？</span>
+                <svg class="qa-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="qa-body">
+                <p>不能一概回退。如果系统已经识别出一个带有必填条件或权限边界的已审核指标，失败时回退给大模型自由生成，可能会静默绕开业务口径或必填筛选，给出看似合理却算错的数字。因此我们严格区分三种分支：<strong>未匹配</strong>（可进入模板/自由规划）、<strong>需补条件</strong>（向用户发起澄清）与<strong>明确拒绝</strong>（立即中止并说明原因）。</p>
+              </div>
+            </div>
+
+            <div class="qa-item">
+              <button type="button" class="qa-trigger" aria-expanded="false">
+                <span class="qa-idx">Q3</span>
+                <span class="qa-q">SQL 安全为什么必须做 AST 语法树解析，而不是用正则匹配或硬拼 WHERE？</span>
+                <svg class="qa-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="qa-body">
+                <p>正则无法可靠处理嵌套子查询、CTE、表别名、外连接（LEFT JOIN）和已有 OR 条件——比如直接拼接 <code>AND tenant_id = ?</code> 在包含 <code>OR</code> 优先级时会被绕过，或在外连接处改变行语义。AST 解析可以逐个查询块核对单条、只读、表与字段授权，精准在对应块改写行级条件，并在无法完整检查结构时直接拒绝执行。</p>
+              </div>
+            </div>
+
+            <div class="qa-item">
+              <button type="button" class="qa-trigger" aria-expanded="false">
+                <span class="qa-idx">Q4</span>
+                <span class="qa-q">为什么页面最多只展示 500 行，后台执行却会多取 1 行（查 501 行）？</span>
+                <svg class="qa-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="qa-body">
+                <p>这是轻量判断是否还有下一行（即结果是否被截断）的工程手法：取用户请求上限与数据源上限的较小值，在允许时多取 1 行用来探测截断标志，返回前裁掉这多出的第 501 行。同时如果原 SQL 本身已有更小的前 N 名限制（如 TOP 10），会保留原语义，不会误判为被截断；当然这只控制传输量，大表扫描优化仍需结合执行计划与索引。</p>
+              </div>
+            </div>
+
+            <div class="qa-item">
+              <button type="button" class="qa-trigger" aria-expanded="false">
+                <span class="qa-idx">Q5</span>
+                <span class="qa-q">交付包已经有 SHA-256 摘要，为什么还要 Ed25519 数字签名与 HMAC 计划令牌？</span>
+                <svg class="qa-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="qa-body">
+                <p>SHA-256 摘要只能校验内容是否被改动，单独附带摘要无法证明是谁签发的。工作台采用 <strong>Ed25519</strong> 签名，接收端用受信公钥验签并核对外层内容与资产摘要，解决来源可信与防篡改；而预检到提交之间存在时间窗口，服务端再用 <strong>HMAC</strong> 绑定待写计划令牌，提交时重算并配合行锁指纹检查，防止他人并发修改后静默覆盖。</p>
+              </div>
+            </div>
+
+            <div class="qa-item">
+              <button type="button" class="qa-trigger" aria-expanded="false">
+                <span class="qa-idx">Q6</span>
+                <span class="qa-q">支付回调重复乱序或跨端导入超时，单靠分布式锁为什么不够？</span>
+                <svg class="qa-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="qa-body">
+                <p>分布式锁主要减少并发争用，并不能替代持久层幂等。支付场景要先验签核对金额，靠数据库唯一约束与业务流水防重复入账，并按当前状态做条件更新（晚到回调只回 ACK 不二次入账）；跨端导入则先按租户、空间、操作人与请求号占位并比对请求指纹，网络超时不能假设数据库回滚，恢复时以原请求号回读回执或安全重放。</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
+      <!-- ========== 6. 工作经历与交互式甘特图 ========== -->
       <section class="card" id="experience" aria-label="工作经历">
         <div class="card-body">
-          <h3 class="section-title">
+          <h3 class="section-title no-top">
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-            工作经历
+            工作经历与项目轨迹
           </h3>
-          <div class="gantt" role="img" aria-label="项目轨迹甘特图：绿色食品审核认证 2023.02 至 2026.09，农业云131二期 2024.12 至今，支付与钱包 2025.09 至 2026.04，ChatBI 2026.06 至今，AI 数据治理工作台 2026.10 至今">
-            <p class="gantt-title"><span>项目轨迹 · 2023 – 2026</span><span class="gantt-hint">至今 = 进行中</span></p>
-            <div class="gantt-row">
+
+          <div class="gantt" id="gantt-chart" role="region" aria-label="项目轨迹甘特图：2023 年至 2026 年">
+            <p class="gantt-title">
+              <span>项目轨迹 · 2023 – 2026</span>
+              <span class="gantt-hint">悬停查看详情 · 点击跳转项目卡片 · 呼吸点 = 进行中</span>
+            </p>
+            <div class="gantt-tooltip" id="gantt-tooltip" role="tooltip" hidden></div>
+
+            <button type="button" class="gantt-row" data-target="proj-greenfood" data-name="中国绿色食品发展中心审核认证系统" data-period="2023.02 – 2026.09" data-role="主导证书台账、检查整改与监管年检三条核心线">
               <span class="gantt-label">绿色食品审核认证</span>
-              <div class="gantt-track"><span class="gantt-bar g-cert" style="--s:2.08%;--e:93.75%"></span></div>
-            </div>
-            <div class="gantt-row">
+              <span class="gantt-track"><span class="gantt-bar g-cert" style="--s:2.08%;--e:93.75%"></span></span>
+            </button>
+            <button type="button" class="gantt-row" data-target="proj-agri131" data-name="福建“农业云131”信息工程（二期）" data-period="2024.12 – 至今" data-role="中标 734.89 万 · 6 子系统开发与国密信创基础框架共建">
               <span class="gantt-label">农业云131 二期</span>
-              <div class="gantt-track"><span class="gantt-bar ongoing g-gov" style="--s:72.92%;--e:100%"></span></div>
-            </div>
-            <div class="gantt-row">
+              <span class="gantt-track"><span class="gantt-bar ongoing g-gov" style="--s:47.92%;--e:100%"></span></span>
+            </button>
+            <button type="button" class="gantt-row" data-target="proj-payment" data-name="农产品专家支持系统（支付与钱包）" data-period="2025.09 – 2026.04" data-role="从零搭建微信 5 端 + 支付宝 3 端网关与钱包核心">
               <span class="gantt-label">支付与钱包</span>
-              <div class="gantt-track"><span class="gantt-bar g-pay" style="--s:66.67%;--e:83.33%"></span></div>
-            </div>
-            <div class="gantt-row">
+              <span class="gantt-track"><span class="gantt-bar g-pay" style="--s:66.67%;--e:83.33%"></span></span>
+            </button>
+            <button type="button" class="gantt-row" data-target="proj-chatbi" data-name="业务数据智能分析平台（ChatBI）" data-period="2026.06 – 至今" data-role="独立负责 18 阶段问数核心链路前后端交付">
               <span class="gantt-label">ChatBI 分析平台</span>
-              <div class="gantt-track"><span class="gantt-bar ongoing g-ai" style="--s:85.42%;--e:100%"></span></div>
-            </div>
-            <div class="gantt-row">
+              <span class="gantt-track"><span class="gantt-bar ongoing g-ai" style="--s:85.42%;--e:100%"></span></span>
+            </button>
+            <button type="button" class="gantt-row" data-target="proj-gov" data-name="AI 数据治理工作台" data-period="2026.10 – 至今" data-role="工具代理审批、证据追溯与 Ed25519 签名跨系统交付">
               <span class="gantt-label">AI 数据治理工作台</span>
-              <div class="gantt-track"><span class="gantt-bar ongoing g-ai" style="--s:93.75%;--e:100%"></span></div>
-            </div>
+              <span class="gantt-track"><span class="gantt-bar ongoing g-ai" style="--s:93.75%;--e:100%"></span></span>
+            </button>
+
             <div class="gantt-axis">
               <span></span>
               <div class="gantt-years"><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
             </div>
             <div class="gantt-legend">
               <span><i class="g-ai"></i>AI Agent</span>
-              <span><i class="g-gov"></i>政务</span>
-              <span><i class="g-pay"></i>支付</span>
+              <span><i class="g-gov"></i>政务信创</span>
+              <span><i class="g-pay"></i>支付安全</span>
               <span><i class="g-cert"></i>审核认证</span>
             </div>
           </div>
+
           <ol class="timeline">
             <li>
               <div class="tl-head">
                 <h4>福建优福农业科技有限公司</h4>
                 <span class="tl-time">2023.02 – 至今</span>
               </div>
-              <p class="tl-role">Java 开发工程师</p>
-              <p class="tl-desc">负责业务数据智能分析平台（ChatBI）与 AI 数据治理工作台研发，独立交付问数核心链路；参与省级农业政务与绿色食品审核认证系统建设，负责审批流转、证书管理与数据交换。</p>
+              <p class="tl-role">Java 开发工程师（AI Agent 应用开发 / 后端框架共建）</p>
+              <p class="tl-desc">负责业务数据智能分析平台（ChatBI）与 AI 数据治理工作台研发，独立交付问数核心链路；参与省级农业政务与绿色食品审核认证系统建设，负责审批流转、证书管理、国密改造与数据交换；使用 Jenkins、Docker 和 Nacos 管理持续集成与生产部署。</p>
             </li>
             <li>
               <div class="tl-head">
@@ -396,7 +933,7 @@
                 <span class="tl-time">2020.08 – 2023.01</span>
               </div>
               <p class="tl-role">Java 开发工程师</p>
-              <p class="tl-desc">负责金融、租赁及电商系统的数据库设计与 Java 后端开发，涉及订单、资金、用户与权限管理；用 Redis、JWT 和 Elasticsearch 实现缓存、认证与检索。</p>
+              <p class="tl-desc">负责金融、租赁及电商系统的数据库设计与 Java 后端开发，涉及订单、资金、用户与权限管理；使用 Redis、JWT 和 Elasticsearch 实现缓存、认证与检索，负责测试环境发布与 Linux 运维。</p>
             </li>
             <li>
               <div class="tl-head">
@@ -404,6 +941,7 @@
                 <span class="tl-time">2017 – 2021</span>
               </div>
               <p class="tl-role">软件工程 · 本科</p>
+              <p class="tl-desc">大学英语四级（CET-4） · Java 开发工程师相关职业证书。</p>
             </li>
           </ol>
         </div>
@@ -412,8 +950,29 @@
   </div>
 
   <footer class="footer">
-    <p>© 2026 伍松 · AI Agent 应用开发工程师 · 纯静态页面，无追踪脚本 · 用 AI 编码与 Agent 工具跨技术栈交付</p>
+    <p>© 2026 伍松 · AI Agent 应用开发工程师 · 纯静态页面，无追踪脚本与外部依赖 · 演练台含模拟演示数据</p>
+    <p class="footer-sub">按 <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> 快速跳转 · 支持深浅色主题与打印视图</p>
   </footer>
+
+  <!-- Command Palette Modal -->
+  <div class="cmd-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="快速跳转命令面板" hidden>
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input type="text" id="cmd-input" placeholder="输入关键词跳转板块、演练场景或执行操作…" autocomplete="off" spellcheck="false">
+        <button type="button" class="cmd-esc" id="cmd-close-btn">Esc</button>
+      </div>
+      <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+      <div class="cmd-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 执行</span>
+        <span><kbd>Esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
 </body>
